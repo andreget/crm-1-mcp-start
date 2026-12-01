@@ -8,6 +8,9 @@ using Crm.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddDbContext<CrmDbContext>(options => options.UseSqlServer(builder.Configuration.GetConnectionString("Crm")));
+builder.Services.AddMcpServer()
+    .WithHttpTransport()
+    .WithToolsFromAssembly();
 
 // Customers: choose one implementation
 //builder.Services.AddScoped<ICustomerService, EfCustomerService>();
@@ -335,6 +338,8 @@ app.MapDelete("/api/activities/{id:int}", (int id, IActivityService activityServ
 {
     return activityService.Delete(id) ? Results.NoContent() : Results.NotFound();
 });
+
+app.MapMcp("/mcp");
 
 app.Run();
 
